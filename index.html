@@ -46,6 +46,10 @@
         .meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
         .meta-item .dot { width: 8px; height: 8px; border-radius: 50%; }
         .meta-item .count { font-weight: 600; color: #fff; }
+        .meta-right { display: flex; gap: 16px; margin-left: auto; flex-wrap: wrap; }
+        .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-item .line { width: 20px; height: 3px; border-radius: 2px; }
         .filters { display: flex; gap: 8px; padding: 16px 32px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
         .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: all 0.2s; }
         .filter-btn:hover { border-color: var(--text); color: var(--text); }
@@ -54,9 +58,10 @@
         .cat-acao { background: rgba(240,136,62,0.15); color: var(--acao); }
         .cat-visao { background: rgba(163,113,247,0.15); color: var(--visao); }
         .cat-momentum { background: rgba(63,185,80,0.15); color: var(--momentum); }
-        .container { max-width: 900px; margin: 0 auto; padding: 24px 32px; }
-        .question-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
-        .question-card.header-card { border-left: 4px solid var(--open); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+        .questions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 16px; align-items: start; }
+        .question-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+        .question-card.open-card { border-left: 4px solid var(--open); }
         .question-card.answered-card { border-left: 4px solid var(--answered); }
         .question-card.contextualized-card { border-left: 4px solid var(--text-muted); opacity: 0.85; }
         .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
@@ -69,14 +74,24 @@
         .q-text { font-size: 15px; line-height: 1.6; margin-bottom: 16px; }
         .q-response { background: rgba(63,185,80,0.08); border-left: 3px solid var(--momentum); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 12px; font-size: 14px; color: #9ecf9e; line-height: 1.6; }
         .q-response-label { font-size: 11px; text-transform: uppercase; color: var(--momentum); font-weight: 600; margin-bottom: 6px; letter-spacing: 0.5px; }
-        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .q-diagnosis { background: rgba(163,113,247,0.08); border-left: 3px solid var(--visao); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 8px; font-size: 13px; color: #b4a0e0; line-height: 1.5; }
+        .q-diagnosis-label { font-size: 11px; text-transform: uppercase; color: var(--visao); font-weight: 600; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .section-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); grid-column: 1 / -1; }
         .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
-        .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
-        .legend-item { display: flex; align-items: center; gap: 6px; }
-        .legend-item .line { width: 20px; height: 3px; border-radius: 2px; }
-        .section-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
         .footer { text-align: center; padding: 32px; color: var(--text-muted); font-size: 12px; }
-        @media (max-width: 600px) { .container { padding: 16px; } .header { padding: 16px; } .dev-banner { padding: 16px; } .meta-bar { padding: 12px 16px; } }
+        @media (max-width: 768px) {
+            .container { padding: 16px; }
+            .header, .dev-banner { padding: 16px; }
+            .meta-bar { padding: 12px 16px; }
+            .questions-grid { grid-template-columns: 1fr; }
+            .meta-right { margin-left: 0; width: 100%; }
+            .legend { gap: 8px; }
+        }
+        @media (max-width: 480px) {
+            .questions-grid { grid-template-columns: 1fr; }
+            .question-card { padding: 16px; }
+        }
     </style>
 </head>
 <body>
@@ -86,15 +101,15 @@
     </div>
 
     <div class="dev-banner">
-        <h2>📌 Áreas de Desenvolvimento Identificadas</h2>
+        <h2>📌 Áreas de Desenvolvimento (7 identificadas)</h2>
         <div class="dev-grid">
-            <div class="dev-card critica">
+            <div class="dev-card critico">
                 <div class="dev-card-header">
                     <span class="dev-card-id">D5</span>
                     <span class="dev-card-priority priority-critica">CRÍTICA</span>
                 </div>
                 <div class="dev-card-title">Definir público-alvo</div>
-                <div class="dev-card-origin">Origem: contexto geral — dos 10-15 projetos, escolher 1 para focar</div>
+                <div class="dev-card-origin">Origem: contexto — dos 10-15 projetos, escolher 1</div>
                 <div class="dev-card-status">Status: A DEFINIR</div>
             </div>
             <div class="dev-card alta">
@@ -103,7 +118,7 @@
                     <span class="dev-card-priority priority-alta">ALTA</span>
                 </div>
                 <div class="dev-card-title">Follow-through em projetos</div>
-                <div class="dev-card-origin">Origem: A1 — criar ritual de trabalho que não depende de motivação</div>
+                <div class="dev-card-origin">Origem: A1, A2 — criar ritual de trabalho</div>
                 <div class="dev-card-status">Status: EM ANDAMENTO</div>
             </div>
             <div class="dev-card alta">
@@ -112,7 +127,7 @@
                     <span class="dev-card-priority priority-alta">ALTA</span>
                 </div>
                 <div class="dev-card-title">Exposição pública</div>
-                <div class="dev-card-origin">Origem: A1 — medo de publicar, postar, LinkedIn, haters</div>
+                <div class="dev-card-origin">Origem: A1 — medo de LinkedIn, haters</div>
                 <div class="dev-card-status">Status: A DESENVOLVER</div>
             </div>
             <div class="dev-card alta">
@@ -121,7 +136,25 @@
                     <span class="dev-card-priority priority-alta">ALTA</span>
                 </div>
                 <div class="dev-card-title">Gestão do TDAH</div>
-                <div class="dev-card-origin">Origem: A1 — canalizar hyperfoco researcher de forma produtiva</div>
+                <div class="dev-card-origin">Origem: A1 — hyperfoco researcher</div>
+                <div class="dev-card-status">Status: A DESENVOLVER</div>
+            </div>
+            <div class="dev-card alta">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D6</span>
+                    <span class="dev-card-priority priority-alta">ALTA</span>
+                </div>
+                <div class="dev-card-title">Responsabilidade radical</div>
+                <div class="dev-card-origin">Origem: A2 — accountability sem patrão</div>
+                <div class="dev-card-status">Status: A DESENVOLVER</div>
+            </div>
+            <div class="dev-card alta">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D7</span>
+                    <span class="dev-card-priority priority-alta">ALTA</span>
+                </div>
+                <div class="dev-card-title">Tolerância a fracasso</div>
+                <div class="dev-card-origin">Origem: A2 — não arriscar o status de criativo</div>
                 <div class="dev-card-status">Status: A DESENVOLVER</div>
             </div>
             <div class="dev-card media">
@@ -130,7 +163,7 @@
                     <span class="dev-card-priority priority-media">MÉDIA</span>
                 </div>
                 <div class="dev-card-title">Confiança técnica</div>
-                <div class="dev-card-origin">Origem: A1 — superar bloqueios técnicos (auth, login, SQLite)</div>
+                <div class="dev-card-origin">Origem: A1 — auth, login, SQLite</div>
                 <div class="dev-card-status">Status: JÁ COMEÇANDO</div>
             </div>
         </div>
@@ -140,23 +173,23 @@
         <div class="meta-item">
             <div class="dot" style="background: var(--acao)"></div>
             <span>ação</span>
-            <span class="count" id="count-acao">2</span>
+            <span class="count">2</span>
         </div>
         <div class="meta-item">
             <div class="dot" style="background: var(--visao)"></div>
             <span>visão</span>
-            <span class="count" id="count-visao">2</span>
+            <span class="count">2</span>
         </div>
         <div class="meta-item">
             <div class="dot" style="background: var(--momentum)"></div>
             <span>momentum</span>
-            <span class="count" id="count-momentum">2</span>
+            <span class="count">2</span>
         </div>
-        <div style="flex:1"></div>
-        <div class="legend">
-            <div class="legend-item"><div class="line" style="background: var(--open)"></div> em aberto</div>
-            <div class="legend-item"><div class="line" style="background: var(--answered)"></div> respondida</div>
-            <div class="legend-item"><div class="line" style="background: var(--text-muted)"></div> contextualizada</div>
+        <div class="meta-right">
+            <div class="legend">
+                <div class="legend-item"><div class="line" style="background: var(--open)"></div> em aberto</div>
+                <div class="legend-item"><div class="line" style="background: var(--answered)"></div> respondida</div>
+            </div>
         </div>
     </div>
 
@@ -171,7 +204,10 @@
         <button class="filter-btn" onclick="filterCat('momentum')">⚡ Momentum</button>
     </div>
 
-    <div class="container" id="questions">
+    <div class="container">
+        <div class="section-title" id="section-title">Todas as Provocações</div>
+        <div class="questions-grid" id="questions">
+        </div>
     </div>
 
     <div class="footer">
@@ -180,29 +216,26 @@
 
     <script>
     const questions = [
-        // AÇÃO
         { id: 'A1', cat: 'acao', catLabel: '🎯 Ação', status: 'answered', date: '2025-05-29', attempts: 1,
           text: 'Quantos projetos você já "iniciou com fogo" e abandonou quando a parte fácil acabou? Você realmente não tem follow-through — ou só não tinha skin in the game? Quando foi a última vez que você se comprometeu com algo publicamente e falhou?',
-          response: '<strong>Diagnóstico de Renato:</strong> "Tenho TDAH, hyperfoco como researcher — aprofundo, fico sem dormir aprendendo. Mas a parte de comprometimento... tenho timidez de trauma de exposição no passado. Trabalhei na Embraer, Electrolux, tenho vergonha de começar de novo e mostrar que estou tentando e não consegui. No LinkedIn, raramente publico. Tenho medo de haters — já tive respostas online que me traumatizaram. Este ano uns 5 projetos, ano passado 10-15 ideias de apps com vibe coding que abandonei. Às vezes o medo de limitações técnicas (login, auth) me faz parar. Mas SQLite resolve muito disso — estou perdendo esse medo aos poucos. Já me expus publicamente antes: palestras, feiras, investidores. Tive falhas, decepções, falências. Perdi a confiança em mim mesmo."' },
-        { id: 'A2', cat: 'acao', catLabel: '🎯 Ação', status: 'open', date: '2025-05-29', attempts: 1,
+          response: 'Tenho TDAH, hyperfoco como researcher — aprofundo, fico sem dormir aprendendo. Mas a parte de comprometimento... tenho timidez de trauma de exposição no passado. Trabalhei na Embraer, Electrolux, tenho vergonha de começar de novo e mostrar que estou tentando e não consegui. No LinkedIn, raramente publico. Tenho medo de haters — já tive respostas online que me traumatizaram. Este ano uns 5 projetos, ano passado 10-15 ideias de apps com vibe coding que abandonei. Às vezes o medo de limitações técnicas (login, auth) me faz parar. Mas SQLite resolve muito disso — estou perdendo esse medo. Já me expus publicamente antes: palestras, feiras, investidores. Tive falhas, decepções, falências. Perdi a confiança em mim mesmo.',
+          diagnosis: 'Você não tem um problema de disciplina — tem um problema de autenticidade. Você diz que quer sair do corporativo, mas seu comportamento diz: prefiro a segurança do salário onde falhar significa erro profissional e não falha pessoal. No trabalho CLT você é cobrável mas não vulnerável. Quando é seu próprio projeto, você é 100% responsável pelo sucesso E pelo fracasso.' },
+        { id: 'A2', cat: 'acao', catLabel: '🎯 Ação', status: 'answered', date: '2025-05-29', attempts: 1,
           text: 'Quantos protótipos do seu app de música você vai abandonar antes de considerar que o problema não é a ideia — é o ritual de trabalho que você ainda não construiu?',
-          response: '' },
-
-        // VISÃO
+          response: 'Concordo. Eu me escondo atrás do fato de não ter alguém para me cobrar. Quando eu não assumo, eu realmente fico na situação de, por não ter nada a perder, eu acabo deixando para trás. Eu finjo para mim mesmo que não me importo, porque eu tenho medo de arriscar. Às vezes amigos ou minha esposa me cobram, mas como ninguém tem nada a ver com a minha vida, eu não atendo aos chamados. Ninguém nunca me pegou pesado assim. Minha irmã fala que eu sou criativo e eu só aceito o elogio. Mas não coloco algo à frente — não tenho a coragem de assumir que essa criatividade não serve de nada se eu não definir algo para alguém. Eu fico no medo de fazer e não dar certo e me humilhar. No trabalho, as coisas parecem que não vão dar certo, mas eu sigo porque tenho salário, patrão vai cobrar, colegas. Isso pra mim é real — uma covardia. Eu sou o patrão e me permito não entregar, e aceito isso como liberdade.',
+          diagnosis: 'Você não tem um problema de disciplina. Você tem um problema de autenticidade. Você diz que quer sair do corporativo, mas seu comportamento diz: eu prefiro a segurança do salário onde falhar significa erro profissional e não falha pessoal. No trabalho CLT você é cobrável mas não vulnerável. Quando é seu próprio projeto, você é 100% responsável pelo sucesso E pelo fracasso. A liberdade que você chama de "ser o patrão" é uma prisão disfarçada — você se deu permissão para não entregar, mas isso é autossabotagem com aparência de autonomia.' },
         { id: 'V1', cat: 'visao', catLabel: '🧠 Visão', status: 'open', date: '2025-05-29', attempts: 1,
           text: 'Você fala em "sair do corporativo" como se fosse um destino. Mas e se o corporativo for a sua zona de conforto disfarçada de prisão? Você já parou pra pensar que talvez o problema não seja o emprego — mas que você está usando o emprego para evitar se tornar quem diz que quer ser?',
-          response: '' },
+          response: '', diagnosis: '' },
         { id: 'V2', cat: 'visao', catLabel: '🧠 Visão', status: 'open', date: '2025-05-29', attempts: 1,
           text: 'Você diz que quer sair do corporativo, mas está gastando energia sendo o "agile guy" inside de empresas que não valorizam isso. E se o seu posicionamento não deveria ser "coach ágil" — mas "estrategista de produto que entrega resultado yesterday"?',
-          response: '' },
-
-        // MOMENTUM
+          response: '', diagnosis: '' },
         { id: 'M1', cat: 'momentum', catLabel: '⚡ Momentum', status: 'open', date: '2025-05-29', attempts: 1,
           text: 'Até amanhã às 9h: abre o protótipo do app de música, grava UM vídeo demo de 2 min (você + violão/guitarra, sem roteiro, sem edição), e posta em um canal que você nunca postou. Isso não é marketing. É um teste. Você ainda está no modo "imaginar" ou vai para o modo "existir"?',
-          response: '' },
+          response: '', diagnosis: '' },
         { id: 'M2', cat: 'momentum', catLabel: '⚡ Momentum', status: 'open', date: '2025-05-29', attempts: 1,
           text: 'Abra seu editor de código ou qualquer ferramenta que você tem (Figma, proto.io, qualquer coisa) e faça APENAS uma coisa: escolha UM dos seus projetos e publique um link, uma tela, um vídeo — qualquer coisa que exista no mundo e que você pode enviar pra alguém. Não amanhã. Hoje. Meça pelo tamanho da sua zona de conforto sendo destruída.',
-          response: '' }
+          response: '', diagnosis: '' }
     ];
 
     let currentFilter = 'all';
@@ -210,6 +243,7 @@
 
     function render() {
         const container = document.getElementById('questions');
+        const sectionTitle = document.getElementById('section-title');
         let filtered = questions;
 
         if (currentFilter === 'open') filtered = filtered.filter(q => q.status === 'open');
@@ -217,17 +251,21 @@
         if (currentFilter === 'contextualized') filtered = filtered.filter(q => q.status === 'contextualized');
         if (currentCat !== 'all') filtered = filtered.filter(q => q.cat === currentCat);
 
+        const titles = {
+            all: 'Todas as Provocações',
+            open: 'Em Aberto',
+            answered: 'Respondidas',
+            contextualized: 'Contextualizadas'
+        };
+        sectionTitle.textContent = titles[currentFilter] || 'Todas as Provocações';
+
         if (filtered.length === 0) {
             container.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Nenhuma provocação encontrada</p></div>';
             return;
         }
 
-        container.innerHTML = '<div class="section-title">' + (
-            currentFilter === 'all' ? 'Todas as Provocações' :
-            currentFilter === 'open' ? 'Em Aberto' :
-            currentFilter === 'answered' ? 'Respondidas' : 'Contextualizadas'
-        ) + '</div>' + filtered.map(q => `
-            <div class="question-card ${q.status === 'open' ? 'header-card' : q.status === 'answered' ? 'answered-card' : 'contextualized-card'}">
+        container.innerHTML = filtered.map(q => `
+            <div class="question-card ${q.status === 'open' ? 'open-card' : q.status === 'answered' ? 'answered-card' : 'contextualized-card'}">
                 <div class="q-meta">
                     <div style="display:flex;align-items:center;gap:10px;">
                         <span class="q-id">#${q.id}</span>
@@ -242,6 +280,7 @@
                 </div>
                 <p class="q-text">${q.text}</p>
                 ${q.response ? `<div class="q-response"><div class="q-response-label">↳ Resposta de Renato</div>${q.response}</div>` : ''}
+                ${q.diagnosis ? `<div class="q-diagnosis"><div class="q-diagnosis-label">↳ Diagnóstico de Lyriane</div>${q.diagnosis}</div>` : ''}
             </div>
         `).join('');
     }
