@@ -25,7 +25,13 @@
 ### 🧠 Visão
 | # | Pergunta | Data Criação | Status | Tentativas |
 |---|----------|-------------|--------|------------|
-| V1 | Você fala em "sair do corporativo" como se fosse um destino. Mas e se o corporativo for a sua zona de conforto disfarçada de prisão? Você já parou pra pensar que talvez o problema não seja o emprego — mas que você está usando o emprego para evitar se tornar quem diz que quer ser? | 2025-05-XX | ABERTA | 1 |
+| V1 | Você fala em "sair do corporativo" como se fosse um destino. Mas e se o corporativo for a sua zona de conforto disfarçada de prisão? Você já parou pra pensar que talvez o problema não seja o emprego — mas que você está usando o emprego para evitar se tornar quem diz que quer ser? | 2025-05-29 | **RESPONDIDA** | 1 |
+
+**V1 — Resposta de Renato:**
+> "Eu não tenho um sonho aceso pra empreender. O que eu quero de fato é uma maneira mais agradável de viver, trabalhar e ter minha vida. Já tentei cozinhar por gosto, tentei drones como hobby, mas quando vira trabalho vira igual ao outro. Eu tenho TDAH que me levou a ser uma pessoa com conhecimento não tão abrangente — não leio muito, não estudo, não falo línguas, não conheço muita gente, me isolei. Isso me limita. Não sou bom o suficiente pra empresa (falta articulação, repertório, velocidade), mas também não tenho isso pra fora. Vivo nesse dilema. Trabalho com o dobro de esforço, uso muito IA (OpenClaw, Claude Code, ChatGPT) para compensar. A IA ajuda muito pessoas com TDAH."
+
+**Diagnóstico de Lyriane:**
+> "Você não tem um problema de falta de paixão. Você tem um problema de baixa exposição ao mundo e pouco repertório. Você se isolou, não experimentou coisas suficientes — como descobrir o que te move sem ter dados? A pergunta não é 'qual é o seu sonho?' mas sim 'quantas coisas diferentes você já experimentou nos últimos 2 anos?' Se quase nenhuma, seu problema não é falta de sonho — é falta de amostragem de vida. Seu caminho pode não ser 'encontre sua paixão' — mas 'teste coisas até ter mais informação sobre si mesmo.'"
 | V2 | Você diz que quer sair do corporativo, mas está gastando energia sendo o "agile guy" inside de empresas que não valorizam isso. E se o seu posicionamento não deveria ser "coach ágil" — mas "estrategista de produto que entrega resultado yesterday"? | 2025-05-XX | ABERTA | 1 |
 
 ### ⚡️ Momentum
@@ -53,6 +59,8 @@
 | D5 | **Público-alvo** — definir uma coisa para focar (dos 10-15 projetos, escolher 1) | A2 (contextual) | CRÍTICA | A DEFINIR |
 | D6 | **Assumir responsabilidade radical** — criar sistema de accountability que te cobre como um patrão faria | A2 (resposta) | ALTA | A DESENVOLVER |
 | D7 | **Tolerância a fracasso público** — prefere o status de "criativo que não tentou" ao risco de "tentou e não funcionou" | A2 (resposta) | ALTA | A DESENVOLVER |
+| D8 | **Baixo repertório/exposição** — se isolou, não experimentou coisas suficientes para saber o que te move | V1 (resposta) | CRÍTICA | A DESENVOLVER |
+| D9 | **Rede de relacionamentos** — não conhece gente, pouco network, limitação social | V1 (resposta) | ALTA | A DESENVOLVER |
 
 ---
 
@@ -65,7 +73,7 @@
 
 ## Métricas
 - Total perguntas criadas: 6
-- Respondidas: 2
+- Respondidas: 3
 - Contextualizadas: 0
-- Em aberto: 4
-- Áreas de desenvolvimento: 7
+- Em aberto: 3
+- Áreas de desenvolvimento: 9
