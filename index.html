@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coaching — Renato Olandesi</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+            --acao: #f0883e;
+            --visao: #a371f7;
+            --momentum: #3fb950;
+            --open: #f0883e;
+            --answered: #3fb950;
+            --danger: #f85149;
+            --warning: #d29922;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+        .header { background: linear-gradient(135deg, #1a1f29 0%, #0d1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; }
+        .header h1 { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .header p { color: var(--text-muted); font-size: 14px; }
+        .dev-banner { background: linear-gradient(90deg, rgba(248,81,73,0.15) 0%, rgba(210,153,34,0.15) 50%, rgba(63,185,80,0.15) 100%); border-bottom: 1px solid var(--border); padding: 16px 32px; }
+        .dev-banner h2 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+        .dev-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+        .dev-card.critica { border-left: 4px solid var(--danger); }
+        .dev-card.alta { border-left: 4px solid var(--open); }
+        .dev-card.media { border-left: 4px solid var(--warning); }
+        .dev-card.ok { border-left: 4px solid var(--answered); }
+        .dev-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .dev-card-id { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .dev-card-priority { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 700; text-transform: uppercase; }
+        .priority-critica { background: rgba(248,81,73,0.2); color: var(--danger); }
+        .priority-alta { background: rgba(240,136,62,0.2); color: var(--open); }
+        .priority-media { background: rgba(210,153,34,0.2); color: var(--warning); }
+        .priority-ok { background: rgba(63,185,80,0.2); color: var(--answered); }
+        .dev-card-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .dev-card-origin { font-size: 11px; color: var(--text-muted); }
+        .dev-card-status { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+        .meta-bar { display: flex; gap: 24px; padding: 16px 32px; border-bottom: 1px solid var(--border); background: var(--card); flex-wrap: wrap; align-items: center; }
+        .meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .meta-item .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .meta-item .count { font-weight: 600; color: #fff; }
+        .filters { display: flex; gap: 8px; padding: 16px 32px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-size: 13px; cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover { border-color: var(--text); color: var(--text); }
+        .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .cat-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .cat-acao { background: rgba(240,136,62,0.15); color: var(--acao); }
+        .cat-visao { background: rgba(163,113,247,0.15); color: var(--visao); }
+        .cat-momentum { background: rgba(63,185,80,0.15); color: var(--momentum); }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px 32px; }
+        .question-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+        .question-card.header-card { border-left: 4px solid var(--open); }
+        .question-card.answered-card { border-left: 4px solid var(--answered); }
+        .question-card.contextualized-card { border-left: 4px solid var(--text-muted); opacity: 0.85; }
+        .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+        .q-id { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .q-date { font-size: 12px; color: var(--text-muted); }
+        .q-status { font-size: 11px; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+        .status-open { background: rgba(240,136,62,0.15); color: var(--open); }
+        .status-answered { background: rgba(63,185,80,0.15); color: var(--answered); }
+        .status-contextualized { background: rgba(139,148,158,0.15); color: var(--text-muted); }
+        .q-text { font-size: 15px; line-height: 1.6; margin-bottom: 16px; }
+        .q-response { background: rgba(63,185,80,0.08); border-left: 3px solid var(--momentum); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 12px; font-size: 14px; color: #9ecf9e; line-height: 1.6; }
+        .q-response-label { font-size: 11px; text-transform: uppercase; color: var(--momentum); font-weight: 600; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+        .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-item .line { width: 20px; height: 3px; border-radius: 2px; }
+        .section-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .footer { text-align: center; padding: 32px; color: var(--text-muted); font-size: 12px; }
+        @media (max-width: 600px) { .container { padding: 16px; } .header { padding: 16px; } .dev-banner { padding: 16px; } .meta-bar { padding: 12px 16px; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Sistema de Coaching — Renato Olandesi</h1>
+        <p>Provocações, ações e evolução pessoal</p>
+    </div>
+
+    <div class="dev-banner">
+        <h2>📌 Áreas de Desenvolvimento Identificadas</h2>
+        <div class="dev-grid">
+            <div class="dev-card critica">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D5</span>
+                    <span class="dev-card-priority priority-critica">CRÍTICA</span>
+                </div>
+                <div class="dev-card-title">Definir público-alvo</div>
+                <div class="dev-card-origin">Origem: contexto geral — dos 10-15 projetos, escolher 1 para focar</div>
+                <div class="dev-card-status">Status: A DEFINIR</div>
+            </div>
+            <div class="dev-card alta">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D1</span>
+                    <span class="dev-card-priority priority-alta">ALTA</span>
+                </div>
+                <div class="dev-card-title">Follow-through em projetos</div>
+                <div class="dev-card-origin">Origem: A1 — criar ritual de trabalho que não depende de motivação</div>
+                <div class="dev-card-status">Status: EM ANDAMENTO</div>
+            </div>
+            <div class="dev-card alta">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D2</span>
+                    <span class="dev-card-priority priority-alta">ALTA</span>
+                </div>
+                <div class="dev-card-title">Exposição pública</div>
+                <div class="dev-card-origin">Origem: A1 — medo de publicar, postar, LinkedIn, haters</div>
+                <div class="dev-card-status">Status: A DESENVOLVER</div>
+            </div>
+            <div class="dev-card alta">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D4</span>
+                    <span class="dev-card-priority priority-alta">ALTA</span>
+                </div>
+                <div class="dev-card-title">Gestão do TDAH</div>
+                <div class="dev-card-origin">Origem: A1 — canalizar hyperfoco researcher de forma produtiva</div>
+                <div class="dev-card-status">Status: A DESENVOLVER</div>
+            </div>
+            <div class="dev-card media">
+                <div class="dev-card-header">
+                    <span class="dev-card-id">D3</span>
+                    <span class="dev-card-priority priority-media">MÉDIA</span>
+                </div>
+                <div class="dev-card-title">Confiança técnica</div>
+                <div class="dev-card-origin">Origem: A1 — superar bloqueios técnicos (auth, login, SQLite)</div>
+                <div class="dev-card-status">Status: JÁ COMEÇANDO</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="meta-bar">
+        <div class="meta-item">
+            <div class="dot" style="background: var(--acao)"></div>
+            <span>ação</span>
+            <span class="count" id="count-acao">2</span>
+        </div>
+        <div class="meta-item">
+            <div class="dot" style="background: var(--visao)"></div>
+            <span>visão</span>
+            <span class="count" id="count-visao">2</span>
+        </div>
+        <div class="meta-item">
+            <div class="dot" style="background: var(--momentum)"></div>
+            <span>momentum</span>
+            <span class="count" id="count-momentum">2</span>
+        </div>
+        <div style="flex:1"></div>
+        <div class="legend">
+            <div class="legend-item"><div class="line" style="background: var(--open)"></div> em aberto</div>
+            <div class="legend-item"><div class="line" style="background: var(--answered)"></div> respondida</div>
+            <div class="legend-item"><div class="line" style="background: var(--text-muted)"></div> contextualizada</div>
+        </div>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterAll()">Todas</button>
+        <button class="filter-btn" onclick="filterOpen()">Em Aberto</button>
+        <button class="filter-btn" onclick="filterAnswered()">Respondidas</button>
+        <span style="border-left: 1px solid var(--border); margin: 0 4px"></span>
+        <button class="filter-btn" onclick="filterCat('all')">Todas Categorias</button>
+        <button class="filter-btn" onclick="filterCat('acao')">🎯 Ação</button>
+        <button class="filter-btn" onclick="filterCat('visao')">🧠 Visão</button>
+        <button class="filter-btn" onclick="filterCat('momentum')">⚡ Momentum</button>
+    </div>
+
+    <div class="container" id="questions">
+    </div>
+
+    <div class="footer">
+        Atualizado diariamente pelo Hermes Agent — Lyriane
+    </div>
+
+    <script>
+    const questions = [
+        // AÇÃO
+        { id: 'A1', cat: 'acao', catLabel: '🎯 Ação', status: 'answered', date: '2025-05-29', attempts: 1,
+          text: 'Quantos projetos você já "iniciou com fogo" e abandonou quando a parte fácil acabou? Você realmente não tem follow-through — ou só não tinha skin in the game? Quando foi a última vez que você se comprometeu com algo publicamente e falhou?',
+          response: '<strong>Diagnóstico de Renato:</strong> "Tenho TDAH, hyperfoco como researcher — aprofundo, fico sem dormir aprendendo. Mas a parte de comprometimento... tenho timidez de trauma de exposição no passado. Trabalhei na Embraer, Electrolux, tenho vergonha de começar de novo e mostrar que estou tentando e não consegui. No LinkedIn, raramente publico. Tenho medo de haters — já tive respostas online que me traumatizaram. Este ano uns 5 projetos, ano passado 10-15 ideias de apps com vibe coding que abandonei. Às vezes o medo de limitações técnicas (login, auth) me faz parar. Mas SQLite resolve muito disso — estou perdendo esse medo aos poucos. Já me expus publicamente antes: palestras, feiras, investidores. Tive falhas, decepções, falências. Perdi a confiança em mim mesmo."' },
+        { id: 'A2', cat: 'acao', catLabel: '🎯 Ação', status: 'open', date: '2025-05-29', attempts: 1,
+          text: 'Quantos protótipos do seu app de música você vai abandonar antes de considerar que o problema não é a ideia — é o ritual de trabalho que você ainda não construiu?',
+          response: '' },
+
+        // VISÃO
+        { id: 'V1', cat: 'visao', catLabel: '🧠 Visão', status: 'open', date: '2025-05-29', attempts: 1,
+          text: 'Você fala em "sair do corporativo" como se fosse um destino. Mas e se o corporativo for a sua zona de conforto disfarçada de prisão? Você já parou pra pensar que talvez o problema não seja o emprego — mas que você está usando o emprego para evitar se tornar quem diz que quer ser?',
+          response: '' },
+        { id: 'V2', cat: 'visao', catLabel: '🧠 Visão', status: 'open', date: '2025-05-29', attempts: 1,
+          text: 'Você diz que quer sair do corporativo, mas está gastando energia sendo o "agile guy" inside de empresas que não valorizam isso. E se o seu posicionamento não deveria ser "coach ágil" — mas "estrategista de produto que entrega resultado yesterday"?',
+          response: '' },
+
+        // MOMENTUM
+        { id: 'M1', cat: 'momentum', catLabel: '⚡ Momentum', status: 'open', date: '2025-05-29', attempts: 1,
+          text: 'Até amanhã às 9h: abre o protótipo do app de música, grava UM vídeo demo de 2 min (você + violão/guitarra, sem roteiro, sem edição), e posta em um canal que você nunca postou. Isso não é marketing. É um teste. Você ainda está no modo "imaginar" ou vai para o modo "existir"?',
+          response: '' },
+        { id: 'M2', cat: 'momentum', catLabel: '⚡ Momentum', status: 'open', date: '2025-05-29', attempts: 1,
+          text: 'Abra seu editor de código ou qualquer ferramenta que você tem (Figma, proto.io, qualquer coisa) e faça APENAS uma coisa: escolha UM dos seus projetos e publique um link, uma tela, um vídeo — qualquer coisa que exista no mundo e que você pode enviar pra alguém. Não amanhã. Hoje. Meça pelo tamanho da sua zona de conforto sendo destruída.',
+          response: '' }
+    ];
+
+    let currentFilter = 'all';
+    let currentCat = 'all';
+
+    function render() {
+        const container = document.getElementById('questions');
+        let filtered = questions;
+
+        if (currentFilter === 'open') filtered = filtered.filter(q => q.status === 'open');
+        if (currentFilter === 'answered') filtered = filtered.filter(q => q.status === 'answered');
+        if (currentFilter === 'contextualized') filtered = filtered.filter(q => q.status === 'contextualized');
+        if (currentCat !== 'all') filtered = filtered.filter(q => q.cat === currentCat);
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Nenhuma provocação encontrada</p></div>';
+            return;
+        }
+
+        container.innerHTML = '<div class="section-title">' + (
+            currentFilter === 'all' ? 'Todas as Provocações' :
+            currentFilter === 'open' ? 'Em Aberto' :
+            currentFilter === 'answered' ? 'Respondidas' : 'Contextualizadas'
+        ) + '</div>' + filtered.map(q => `
+            <div class="question-card ${q.status === 'open' ? 'header-card' : q.status === 'answered' ? 'answered-card' : 'contextualized-card'}">
+                <div class="q-meta">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="q-id">#${q.id}</span>
+                        <span class="cat-badge cat-${q.cat}">${q.catLabel}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="q-date">${q.date}</span>
+                        <span class="q-status ${q.status === 'open' ? 'status-open' : q.status === 'answered' ? 'status-answered' : 'status-contextualized'}">${
+                            q.status === 'open' ? 'em aberto' : q.status === 'answered' ? 'respondida' : 'contextualizada'
+                        }</span>
+                    </div>
+                </div>
+                <p class="q-text">${q.text}</p>
+                ${q.response ? `<div class="q-response"><div class="q-response-label">↳ Resposta de Renato</div>${q.response}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function filterAll() {
+        currentFilter = 'all';
+        currentCat = 'all';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn')[0].classList.add('active');
+        document.querySelectorAll('.filter-btn')[3].classList.add('active');
+        render();
+    }
+    function filterOpen() {
+        currentFilter = 'open';
+        currentCat = 'all';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn')[1].classList.add('active');
+        document.querySelectorAll('.filter-btn')[3].classList.add('active');
+        render();
+    }
+    function filterAnswered() {
+        currentFilter = 'answered';
+        currentCat = 'all';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn')[2].classList.add('active');
+        document.querySelectorAll('.filter-btn')[3].classList.add('active');
+        render();
+    }
+    function filterCat(cat) {
+        currentCat = cat;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn')[3].classList.add('active');
+        const btns = document.querySelectorAll('.filter-btn');
+        if (cat === 'acao') btns[4].classList.add('active');
+        else if (cat === 'visao') btns[5].classList.add('active');
+        else if (cat === 'momentum') btns[6].classList.add('active');
+        else btns[3].classList.add('active');
+        render();
+    }
+
+    render();
+    </script>
+</body>
+</html>
