@@ -80,6 +80,10 @@
         .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); grid-column: 1 / -1; }
         .empty-state .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
         .footer { text-align: center; padding: 32px; color: var(--text-muted); font-size: 12px; }
+        .manchete{background:linear-gradient(90deg, rgba(63,185,80,0.15) 0%, rgba(240,136,62,0.10) 100%);border:1px solid var(--border);border-left:4px solid var(--momentum);border-radius:12px;padding:18px 24px;margin:24px 32px 0 32px;}
+        .manchete-label{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--momentum);margin-bottom:6px;font-weight:700;}
+        .manchete-texto{font-size:14px;line-height:1.5;color:var(--text);}
+        .manchete-texto strong{color:#fff;font-weight:600;}
         @media (max-width: 768px) {
             .container { padding: 16px; }
             .header, .dev-banner { padding: 16px; }
@@ -87,6 +91,7 @@
             .questions-grid { grid-template-columns: 1fr; }
             .meta-right { margin-left: 0; width: 100%; }
             .legend { gap: 8px; }
+            .manchete { margin: 16px; }
         }
         @media (max-width: 480px) {
             .questions-grid { grid-template-columns: 1fr; }
@@ -185,6 +190,11 @@
                 <div class="dev-card-status">Status: JÁ COMEÇANDO</div>
             </div>
         </div>
+    </div>
+
+    <div class="manchete">
+        <div class="manchete-label">📌 Status do Projeto · 04/06/2026</div>
+        <div class="manchete-texto" id="mancheteTexto">Carregando status...</div>
     </div>
 
     <div class="meta-bar">
@@ -340,6 +350,19 @@
         render();
     }
 
+function renderManchete() {
+        const total = questions.length;
+        const answered = questions.filter(q => q.status === 'answered').length;
+        const open = total - answered;
+        const acao = questions.filter(q => q.cat === 'acao').length;
+        const visao = questions.filter(q => q.cat === 'visao').length;
+        const momentum = questions.filter(q => q.cat === 'momentum').length;
+        const foco = open > 0 ? `Foco principal: <strong>comprometimento e exposição pública</strong> (A1, A2, V1, V2).` : 'Todas as provocações respondidas — excelente!';
+        const frase = `<strong>${open} provocações em aberto</strong> (${acao} ação, ${visao} visão, ${momentum} momentum). ${answered} respondida(s). ${foco} Próximo passo crítico: M1 (postar vídeo demo de 2min do app de música) — pendente.`;
+        document.getElementById('mancheteTexto').innerHTML = frase;
+    }
+
+    renderManchete();
     render();
     </script>
 </body>
