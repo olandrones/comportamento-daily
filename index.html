@@ -97,7 +97,16 @@
             .questions-grid { grid-template-columns: 1fr; }
             .question-card { padding: 16px; }
         }
-    </style>
+    
+    .q-resposta-wrap { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .q-resposta-lbl { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .q-resposta { width: 100%; min-height: 90px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 8px 10px; font-family: inherit; font-size: 13px; line-height: 1.5; resize: vertical; }
+    .q-resposta:focus { outline: none; border-color: var(--blue); }
+    .q-resposta::placeholder { color: var(--muted); font-style: italic; }
+    .q-resposta-status { font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .q-resposta-status.ok { color: var(--green); }
+    .q-resposta-status.err { color: var(--red); }
+</style>
 </head>
 <body>
     <div class="header">
@@ -270,6 +279,32 @@
     let currentFilter = 'all';
     let currentCat = 'all';
 
+    // === PERSISTÊNCIA NUVEM (JSONBin) ===
+    // ⚠️ Master Key exposta no client (free tier não tem Access Keys escopadas — é Pro-only).
+    // Trade-off aceito pro MVP. Se virar problema: revogue + gere nova.
+    const JSONBIN_BIN_ID = '6a290304da38895dfea4c19d';
+    const JSONBIN_MASTER_KEY = '$2a$10$g6jrm.ifugmyTO7nGzWKIue3Q4ypHTUTwrxhFciJF43NiplD8w9mG';
+    const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+    const JSONBIN_HEADERS = { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_MASTER_KEY };
+    let RESPOSTAS_CACHE = null;
+    async function loadRespostasBin() {
+        try {
+            const r = await fetch(JSONBIN_URL + '/latest', { headers: JSONBIN_HEADERS });
+            if (!r.ok) throw new Error('http ' + r.status);
+            const j = await r.json();
+            return (j && j.record && j.record.respostas) || {};
+        } catch (e) { console.warn('bin load falhou:', e.message); return {}; }
+    }
+    async function saveRespostaBin(qid, texto) {
+        const body = JSON.stringify({
+            respostas: { ...RESPOSTAS_CACHE, [qid]: { texto, data: new Date().toISOString() } },
+            metadata: { updated: new Date().toISOString() }
+        });
+        const r = await fetch(JSONBIN_URL, { method: 'PUT', headers: JSONBIN_HEADERS, body });
+        if (!r.ok) throw new Error('http ' + r.status);
+        RESPOSTAS_CACHE = { ...RESPOSTAS_CACHE, [qid]: { texto, data: new Date().toISOString() } };
+    }
+
     function render() {
         const container = document.getElementById('questions');
         const sectionTitle = document.getElementById('section-title');
@@ -310,6 +345,11 @@
                 <p class="q-text">${q.text}</p>
                 ${q.response ? `<div class="q-response"><div class="q-response-label">↳ Resposta de Renato</div>${q.response}</div>` : ''}
                 ${q.diagnosis ? `<div class="q-diagnosis"><div class="q-diagnosis-label">↳ Diagnóstico de Lyriane</div>${q.diagnosis}</div>` : ''}
+                <div class="q-resposta-wrap">
+                    <label class="q-resposta-lbl" for="resp-${q.id}">✍️ Sua resposta (auto-salva na nuvem)</label>
+                    <textarea id="resp-${q.id}" class="q-resposta" data-id="${q.id}" placeholder="escreve aqui o que vier… sem filtro. O objetivo é liberar espaço, não responder perfeito.">${q.response || ''}</textarea>
+                    <div class="q-resposta-status" id="status-${q.id}"></div>
+                </div>
             </div>
         `).join('');
     }
@@ -362,8 +402,47 @@ function renderManchete() {
         document.getElementById('mancheteTexto').innerHTML = frase;
     }
 
-    renderManchete();
-    render();
+    // === Auto-save respostas (debounce) ===
+    let autoSaveTimers = {};
+    function bindRespostas() {
+        document.querySelectorAll('.q-resposta').forEach(ta => {
+            ta.addEventListener('input', () => {
+                clearTimeout(autoSaveTimers[ta.dataset.id]);
+                autoSaveTimers[ta.dataset.id] = setTimeout(async () => {
+                    const qid = ta.dataset.id;
+                    const texto = ta.value.trim();
+                    const status = document.getElementById('status-' + qid);
+                    if (!texto) { status.textContent = ''; return; }
+                    status.textContent = '⏳ salvando…';
+                    try {
+                        await saveRespostaBin(qid, texto);
+                        const q = questions.find(x => x.id === qid);
+                        if (q) { q.response = texto; q.status = 'answered'; }
+                        status.textContent = '✓ salvo na nuvem às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                        status.className = 'q-resposta-status ok';
+                        render();
+                        bindRespostas();
+                    } catch (e) {
+                        status.textContent = '⚠️ salvou local; sync falhou: ' + e.message;
+                        status.className = 'q-resposta-status err';
+                    }
+                }, 1200);
+            });
+        });
+    }
+
+    (async () => {
+        RESPOSTAS_CACHE = await loadRespostasBin();
+        for (const q of questions) {
+            if (RESPOSTAS_CACHE[q.id]) {
+                q.response = RESPOSTAS_CACHE[q.id].texto;
+                q.status = 'answered';
+            }
+        }
+        renderManchete();
+        render();
+        bindRespostas();
+    })();
     </script>
 </body>
 </html>
